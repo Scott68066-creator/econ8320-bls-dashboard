@@ -1,11 +1,11 @@
 # U.S. Labor Statistics Dashboard
 ## Government Employment Trends & Workforce Planning
 
-**Author:** Scott Else
-**University:** University of Nebraska at Omaha
-**Course:** ECON 8320 - Tools for Data Analysis
-**Instructor:** Dr. Dustin White
-**Dashboard Version:** 1.1
+- **Author:** Scott Else
+- **University:** University of Nebraska at Omaha
+- **Course:** ECON 8320 - Tools for Data Analysis
+- **Instructor:** Dr. Dustin White
+- **Dashboard Version:** 1.1
 
 ## Project Overview
 
@@ -147,10 +147,33 @@ Launch the dashboard:
 
 ## Automated Data Collection
 
-The data collection script is designed to support scheduled
-monthly updates through GitHub Actions.
+GitHub Actions is configured to automatically execute the data
+collection script on the 15th of each month at 15:00 UTC.
 
-Workflow configuration and deployment are pending.
+The workflow:
+
+- Retrieves current and historical BLS observations.
+- Validates and cleans all seven data series.
+- Updates the CSV dataset.
+- Commits and pushes the dataset when changes are detected.
+- Avoids unnecessary commits when data remain unchanged.
+- Supports manual execution through GitHub Actions.
+
+The first manual workflow test on December 14, 2026,
+completed successfully in 17 seconds.
+
+The workflow retrieved and validated 243 observations covering
+January 2024 through November 2026. Two unavailable household
+survey observations for October 2025 were correctly identified
+and preserved as missing data.
+
+The scheduled trigger and automatic push of changed data
+have not yet been exercised.
+
+Workflow file: `.github/workflows/update_bls_data.yml`
+
+[View GitHub Actions](https://github.com/Scott68066-creator/econ8320-bls-dashboard/actions)
+
 
 ## Project Purpose
 

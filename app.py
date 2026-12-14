@@ -226,7 +226,7 @@ with method:
         missing["Month"] = missing["Month"].dt.strftime("%Y-%m")
         st.dataframe(missing, hide_index=True)
     st.write("Missing observations are excluded from the stored CSV and restored as empty calendar cells for analysis. No imputation is performed. Historical BLS estimates may be revised.")
-    st.write("The separate collection script retrieves and validates BLS data. The dashboard reads the saved CSV. Scheduled GitHub updates are planned separately.")
+    st.write("The separate collection script retrieves and validates BLS data. The dashboard reads the saved CSV. GitHub Actions is configured to refresh the dataset on the 15th of each month at 15:00 UTC. The workflow also supports manual execution and commits updated data when changes are detected.")
     st.download_button("Download BLS dataset (CSV)", DATA.read_bytes(), file_name=DATA.name, mime="text/csv")
     st.markdown("**BLS dataset**")
     display_raw = raw.copy()
