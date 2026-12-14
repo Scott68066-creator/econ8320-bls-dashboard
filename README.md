@@ -7,6 +7,13 @@
 - **Instructor:** Dr. Dustin White
 - **Dashboard Version:** 1.1
 
+## Live Interactive Dashboard
+
+[Launch the U.S. Labor Statistics Dashboard](https://econ8320-bls-dashboard.streamlit.app)
+
+The dashboard is publicly accessible through Streamlit Community Cloud.
+No local installation is required to view or interact with the dashboard.
+
 ## Project Overview
 
 This project uses publicly available Bureau of Labor Statistics
